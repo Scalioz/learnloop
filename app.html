@@ -523,7 +523,7 @@ function render() {
   if (Dict.active && !(r === "new" && UI.newSrc === "lecture")) S.dict.stop().catch(() => {});
   const navKey = r.startsWith("set-") ? "home" : r;
   $("#nav").innerHTML = NAV.map(([k, label, ic]) => `<a href="#${k}" class="${navKey === k ? "on" : ""}" ${navKey === k ? 'aria-current="page"' : ""}>${icon(ic)}<span>${label}</span></a>`).join("");
-  $("#railFoot").innerHTML = `<button class="btn sm" id="boardBtn" style="width:100%;justify-content:flex-start;margin-bottom:10px">${icon("book")} ${esc(profileLabel(S.profile))}</button>` + (S.db && S.uid ? "Your study sets are saved to your account." : "Your study sets are saved on this device.") + '<br><a href="./" style="display:inline-block;margin-top:8px">About LearnLoop</a>';
+  $("#railFoot").innerHTML = `<button class="btn sm" id="boardBtn" style="width:100%;justify-content:flex-start;margin-bottom:10px">${icon("book")} ${esc(profileLabel(S.profile))}</button>` + (S.db && S.uid ? "Your study sets are saved to your account." : "Your study sets are saved on this device.") + '<br><a href="survey.html" style="display:inline-block;margin-top:8px;font-weight:800">★ Give feedback</a> · <a href="./">About</a>';
   $("#boardBtn").addEventListener("click", () => boardPicker());
   const v = $("#view");
   if (r.startsWith("set-")) return viewSet(v, r.slice(4));
@@ -953,6 +953,7 @@ function quizEnd(el, set, st) {
   const total = st.items.length, pct = Math.round(st.score / total * 100);
   if (!st.saved) { st.saved = true; (set.quizHistory = set.quizHistory || []).push({ at: Date.now(), score: st.score, total }); set.quizHistory = set.quizHistory.slice(-50); set.lastStudied = Date.now(); saveSet(set); }
   el.innerHTML = `<div class="card empty"><span class="score-ring">${st.score}/${total}</span><h2>${pct >= 80 ? "Brilliant work!" : pct >= 50 ? "Good effort!" : "Keep looping!"}</h2><p class="muted">You scored ${pct}%. ${st.wrong.length ? "Look at the ones you missed below, then try again." : "You got everything right."}</p>
+    ${surveyDone() ? "" : `<a class="banner small" href="survey.html" style="display:block;text-decoration:none;color:inherit;max-width:520px">⭐ <b>Help improve LearnLoop:</b> answer a 4-minute survey about your experience.</a>`}
     <div class="row" style="justify-content:center"><button class="btn primary" id="retry">Try again</button>${S.sample ? `<button class="btn" id="newq">Make new questions</button>` : ""}</div></div>
     ${st.wrong.length ? `<div class="card stack"><h3>Questions to review</h3>${st.wrong.map(w => `<div class="stack" style="gap:2px;padding:10px 0;border-top:1px solid var(--line)"><b>${esc(w.q)}</b><span class="small">Answer: <b>${esc(w.right)}</b></span>${w.why ? `<span class="small muted">${esc(w.why)}</span>` : ""}</div>`).join("")}</div>` : ""}`;
   $("#retry").addEventListener("click", () => { delete UI.qz[set.id]; tabQuiz(el, set); });
@@ -1134,6 +1135,8 @@ async function shareSet(set) {
   try { await S.db.collection("library").doc(set.id).set(body); toast("Shared to Explore."); }
   catch (e) { toast(e && e.code === "invalid_argument" ? "Your access level can't share to Explore." : "Couldn't share. Try again."); }
 }
+
+const surveyDone = () => { try { return !!localStorage.getItem("learnloop_survey_done"); } catch (e) { return false; } };
 
 /* ---------- SYLLABUS ---------- */
 const subjectFor = n => SUBJECTS.includes(n) ? n : ({ "Mathematics": "Maths", "History & Civics": "History", "Civics": "Social Science", "Computer Applications": "Computer", "Computer Science": "Computer" }[n] || "Other");

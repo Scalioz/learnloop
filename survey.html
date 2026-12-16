@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LearnLoop Feedback Survey</title>
+<meta name="description" content="Tell us what you think of LearnLoop. Takes about 4 minutes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 34 34%27%3E%3Crect width=%2734%27 height=%2734%27 rx=%2710%27 fill=%27%230D5C6C%27/%3E%3Cpath d=%27M10 17a7 7 0 1 1 7 7%27 fill=%27none%27 stroke=%27%23E39A0B%27 stroke-width=%273.2%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: one centred card, one survey step at a time, progress bar on top */
+  --bg:#F3F6F5; --surface:#FFFFFF; --surface-2:#EEF3F2; --ink:#14252C; --muted:#5A6B71; --line:#D9E2E0;
+  --brand:#0D5C6C; --brand-ink:#FFFFFF; --brand-soft:#DDEEF1; --accent:#E39A0B; --accent-soft:#FCF0D6;
+  --good:#23845A; --good-soft:#E0F2E8; --bad:#C2412F; --bad-soft:#FBE6E2;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif; --body:"Nunito Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A1E;--surface:#16252B;--surface-2:#1C2E35;--ink:#E6EEEC;--muted:#9AAEB3;--line:#2A3F46;--brand:#4FB3C4;--brand-ink:#08262D;--brand-soft:#173840;--accent:#F2B441;--accent-soft:#3A2F14;--good:#4CC28A;--good-soft:#163527;--bad:#EF7A68;--bad-soft:#3D1F1A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1A1E;--surface:#16252B;--surface-2:#1C2E35;--ink:#E6EEEC;--muted:#9AAEB3;--line:#2A3F46;--brand:#4FB3C4;--brand-ink:#08262D;--brand-soft:#173840;--accent:#F2B441;--accent-soft:#3A2F14;--good:#4CC28A;--good-soft:#163527;--bad:#EF7A68;--bad-soft:#3D1F1A;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--display);line-height:1.12;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,38px);font-weight:800}
+h2{font-size:23px;font-weight:800}
+p{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.top{max-width:760px;margin:0 auto;padding:22px 18px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:21px;color:var(--ink);text-decoration:none}
+.top a.back{font-weight:700;color:var(--muted);text-decoration:none;font-size:15px}
+main{max-width:760px;margin:0 auto;padding:18px 18px 70px;display:flex;flex-direction:column;gap:18px}
+.intro{display:flex;flex-direction:column;gap:8px}
+.muted{color:var(--muted)} .small{font-size:14.5px}
+.prog{display:flex;flex-direction:column;gap:8px}
+.prog-bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.prog-bar span{display:block;height:100%;background:var(--brand);transition:width .3s}
+.prog-steps{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--muted)}
+.prog-steps .on{color:var(--brand)}
+@media (prefers-reduced-motion:reduce){.prog-bar span{transition:none}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:22px;box-shadow:0 1px 2px rgba(20,37,44,.05),0 8px 24px rgba(20,37,44,.05)}
+.q{display:flex;flex-direction:column;gap:9px;border:none;padding:0;margin:0;min-width:0}
+.q > legend,.q > label.lbl{font-weight:800;font-size:16.5px;padding:0;margin-bottom:2px}
+.req{color:var(--bad)}
+.hint{font-size:14px;color:var(--muted);margin-top:-4px}
+input[type=text],textarea,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.opt span{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface);font-weight:700;font-size:15px;cursor:pointer;user-select:none}
+.opt input:checked + span{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.opt input:focus-visible + span{outline:3px solid var(--accent);outline-offset:2px}
+.opt:hover span{border-color:var(--brand)}
+.scale{display:grid;gap:6px}
+.scale.s5{grid-template-columns:repeat(5,1fr)}
+.scale.s11{grid-template-columns:repeat(11,1fr)}
+.scale .opt span{width:100%;justify-content:center;padding:11px 4px;font-variant-numeric:tabular-nums}
+.scale-ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700}
+.likert{display:flex;flex-direction:column;gap:8px}
+.likert .opts .opt span{font-size:14px;padding:8px 12px}
+.frow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.frow:first-of-type{border-top:none}
+.frow b{font-size:15.5px}
+.stars{display:flex;gap:4px}
+.stars .opt span{width:40px;height:40px;padding:0;justify-content:center;font-size:15px}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:12px 20px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;min-height:48px;text-decoration:none}
+.btn:hover{border-color:var(--brand)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.err{background:var(--bad-soft);color:var(--bad);border-radius:11px;padding:11px 14px;font-weight:700;font-size:15px}
+.q.invalid input[type=text],.q.invalid select,.q.invalid textarea{border-color:var(--bad)}
+.q.invalid > legend,.q.invalid > label.lbl{color:var(--bad)}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--brand);flex:none}
+.note{background:var(--surface-2);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--muted)}
+.done{text-align:center;align-items:center}
+.done .big{font-family:var(--display);font-size:56px;line-height:1}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:600px){
+  .grid2{grid-template-columns:1fr}
+  .card{padding:18px}
+  .scale.s11{grid-template-columns:repeat(6,1fr)}
+  .frow{grid-template-columns:1fr}
+  .stars .opt span{width:46px;height:42px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="var(--brand)"/><path d="M10 17a7 7 0 1 1 7 7" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/><path d="M17 20.5l-3.6 3.5 3.6 3.4" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>LearnLoop</a>
+  <a class="back" href="app.html">← Back to the app</a>
+</header>
+<main>
+  <div class="intro" id="intro">
+    <h1>Tell us what you think of LearnLoop</h1>
+    <p class="muted">This survey is part of a school science project. It takes about 4 minutes. There are no right or wrong answers, so please be honest.</p>
+  </div>
+  <div class="prog" id="prog" aria-hidden="true"><div class="prog-bar"><span id="progBar" style="width:20%"></span></div><div class="prog-steps" id="progSteps"></div></div>
+  <form class="card" id="form" novalidate></form>
+</main>
+
+<script src="config.js"></script>
+<script>
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const SURVEY_URL = String(window.LEARNLOOP_SURVEY || "").trim();
+const PENDING_KEY = "learnloop_survey_pending", DONE_KEY = "learnloop_survey_done";
+
+const FEATURES = ["Smart Notes", "Flashcards", "Match game", "Quiz", "Practice test", "Ask Loopy (AI tutor)", "Listen (podcast)", "Voice to Notes", "Photo Solve", "Essay Check", "Syllabus", "Explore", "Progress"];
+const AGREE = ["Strongly disagree", "Disagree", "Not sure", "Agree", "Strongly agree"];
+
+/* Every question: key, label (also the Google Sheet column), type, options, required */
+const STEPS = [
+  { title: "About you", qs: [
+    { k: "name", label: "Your name", type: "text", req: true, ph: "First and last name" },
+    { k: "grade", label: "Your class / grade", type: "select", req: true, opts: ["Class 6", "Class 7", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12", "IGCSE Grade 9", "IGCSE Grade 10", "Other"] },
+    { k: "school", label: "Your school name", type: "text", req: true, ph: "Full school name" },
+    { k: "board", label: "Your board", type: "radio", req: true, opts: ["CBSE", "ICSE", "Cambridge IGCSE", "State board", "Other"] },
+    { k: "city", label: "City", type: "text", ph: "Optional" },
+    { k: "device", label: "What did you mostly use LearnLoop on?", type: "radio", req: true, opts: ["Phone", "Laptop / computer", "Tablet"] },
+    { k: "usage", label: "How many times have you used LearnLoop?", type: "radio", req: true, opts: ["Just today, first time", "2 to 5 times", "About every week", "Almost every day"] },
+    { k: "features", label: "Which features did you try?", type: "multi", req: true, opts: FEATURES, hint: "Tick all that you used." }
+  ]},
+  { title: "Ease of use", qs: [
+    { k: "ease_overall", label: "Overall, how easy was LearnLoop to use?", type: "scale5", req: true, ends: ["Very hard", "Very easy"] },
+    { k: "ease_first", label: "Making my first study set was easy.", type: "likert", req: true },
+    { k: "ease_find", label: "I could find the features I needed without help.", type: "likert", req: true },
+    { k: "ease_look", label: "The app looks clean and is pleasant to use.", type: "likert", req: true },
+    { k: "first_time", label: "How long did it take to make your first study set?", type: "radio", req: true, opts: ["Under 1 minute", "1 to 3 minutes", "3 to 5 minutes", "More than 5 minutes", "I didn't make one"] },
+    { k: "confusing", label: "Was any part confusing? Tell us which one.", type: "textarea", ph: "Optional" }
+  ]},
+  { title: "Usefulness", qs: [
+    { k: "useful_overall", label: "Overall, how useful was LearnLoop for your studies?", type: "scale5", req: true, ends: ["Not useful", "Very useful"] },
+    { k: "ratings", label: "Rate each feature you used", type: "ratings", hint: "1 = not helpful, 5 = very helpful. Only the features you ticked are shown." },
+    { k: "saved_time", label: "LearnLoop saved me time compared to making notes by hand.", type: "likert", req: true },
+    { k: "remember", label: "I remembered the chapter better after using LearnLoop.", type: "likert", req: true },
+    { k: "understand", label: "LearnLoop helped me understand hard topics.", type: "likert", req: true },
+    { k: "accuracy", label: "Did you notice any mistakes in the AI's notes or answers?", type: "radio", req: true, opts: ["No mistakes", "A few small mistakes", "Many mistakes", "Not sure"] },
+    { k: "mistake_example", label: "If you saw a mistake, what was it?", type: "textarea", ph: "Optional" },
+    { k: "best_feature", label: "Which feature helped you the most?", type: "select", req: true, opts: FEATURES },
+    { k: "compare", label: "Compared to how you normally study, LearnLoop is…", type: "radio", req: true, opts: ["Much better", "A bit better", "About the same", "Worse"] }
+  ]},
+  { title: "Recommend", qs: [
+    { k: "nps", label: "How likely are you to recommend LearnLoop to a friend?", type: "scale11", req: true, ends: ["0 = Not at all likely", "10 = Extremely likely"] },
+    { k: "nps_why", label: "Why did you give that score?", type: "textarea", ph: "Optional" },
+    { k: "exam_use", label: "Will you use LearnLoop to prepare for your exams?", type: "radio", req: true, opts: ["Yes, definitely", "Maybe", "No"] },
+    { k: "teacher_use", label: "Should teachers use LearnLoop in class?", type: "radio", req: true, opts: ["Yes", "Maybe", "No"] }
+  ]},
+  { title: "Improve", qs: [
+    { k: "improve", label: "What is one thing we should improve?", type: "textarea", req: true, ph: "Be as specific as you can" },
+    { k: "wanted", label: "Which new features would you like?", type: "multi", opts: ["Hindi, Tamil and other languages", "Works offline", "Live AI classes", "Past exam paper practice", "Study reminders", "Study with friends", "Teacher dashboard", "Parent progress view", "More subjects"] },
+    { k: "missing_subject", label: "Is any subject or chapter missing for you?", type: "text", ph: "Optional" },
+    { k: "comments", label: "Anything else you'd like to tell us?", type: "textarea", ph: "Optional" },
+    { k: "consent", label: "I agree that my answers can be used for this school project. My name will not be shown in the results.", type: "consent", req: true }
+  ]}
+];
+
+const A = { ratings: {} };   // answers
+let step = 0, sending = false;
+
+function optHtml(name, type, val, label, checked) {
+  return `<label class="opt"><input type="${type}" name="${name}" value="${esc(val)}" ${checked ? "checked" : ""}><span>${esc(label)}</span></label>`;
+}
+function qHtml(q) {
+  const v = A[q.k], star = q.req ? ' <span class="req" aria-hidden="true">*</span>' : "";
+  const hint = q.hint ? `<p class="hint">${esc(q.hint)}</p>` : "";
+  switch (q.type) {
+    case "text": return `<div class="q" data-q="${q.k}"><label class="lbl" for="f_${q.k}">${esc(q.label)}${star}</label>${hint}<input type="text" id="f_${q.k}" maxlength="120" placeholder="${esc(q.ph || "")}" value="${esc(v || "")}" ${q.req ? "required" : ""}></div>`;
+    case "textarea": return `<div class="q" data-q="${q.k}"><label class="lbl" for="f_${q.k}">${esc(q.label)}${star}</label>${hint}<textarea id="f_${q.k}" maxlength="1500" placeholder="${esc(q.ph || "")}">${esc(v || "")}</textarea></div>`;
+    case "select": return `<div class="q" data-q="${q.k}"><label class="lbl" for="f_${q.k}">${esc(q.label)}${star}</label>${hint}<select id="f_${q.k}"><option value="">Choose one</option>${q.opts.map(o => `<option ${v === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></div>`;
+    case "radio": return `<fieldset class="q" data-q="${q.k}"><legend>${esc(q.label)}${star}</legend>${hint}<div class="opts">${q.opts.map(o => optHtml(q.k, "radio", o, o, v === o)).join("")}</div></fieldset>`;
+    case "multi": return `<fieldset class="q" data-q="${q.k}"><legend>${esc(q.label)}${star}</legend>${hint}<div class="opts">${q.opts.map(o => optHtml(q.k, "checkbox", o, o, (v || []).includes(o))).join("")}</div></fieldset>`;
+    case "likert": return `<fieldset class="q likert" data-q="${q.k}"><legend>${esc(q.label)}${star}</legend><div class="opts">${AGREE.map((o, i) => optHtml(q.k, "radio", i + 1, o, +v === i + 1)).join("")}</div></fieldset>`;
+    case "scale5": case "scale11": {
+      const n = q.type === "scale5" ? [1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      return `<fieldset class="q" data-q="${q.k}"><legend>${esc(q.label)}${star}</legend><div class="scale ${q.type === "scale5" ? "s5" : "s11"}">${n.map(x => optHtml(q.k, "radio", x, String(x), v !== undefined && +v === x)).join("")}</div><div class="scale-ends"><span>${esc(q.ends[0])}</span><span>${esc(q.ends[1])}</span></div></fieldset>`;
+    }
+    case "ratings": {
+      const used = (A.features || []);
+      if (!used.length) return "";
+      return `<fieldset class="q" data-q="ratings"><legend>${esc(q.label)}</legend>${hint}<div>${used.map((f, fi) => `<div class="frow"><b>${esc(f)}</b><div class="stars" role="radiogroup" aria-label="${esc(f)}">${[1, 2, 3, 4, 5].map(x => optHtml("r_" + fi, "radio", x, String(x), +A.ratings[f] === x)).join("")}</div></div>`).join("")}</div></fieldset>`;
+    }
+    case "consent": return `<div class="q" data-q="${q.k}"><label class="check"><input type="checkbox" id="f_consent" ${v ? "checked" : ""}><span>${esc(q.label)}${star}</span></label><div class="note">Answers are saved in a private Google Sheet kept by the project team. Only anonymous totals (no names) appear on the results page.</div></div>`;
+  }
+  return "";
+}
+function readStep() {
+  for (const q of STEPS[step].qs) {
+    const f = document.getElementById("f_" + q.k);
+    if (q.type === "text" || q.type === "textarea" || q.type === "select") A[q.k] = f ? f.value.trim() : "";
+    else if (q.type === "radio" || q.type === "likert" || q.type.startsWith("scale")) { const c = $(`input[name="${q.k}"]:checked`); A[q.k] = c ? c.value : ""; }
+    else if (q.type === "multi") A[q.k] = $$(`input[name="${q.k}"]:checked`).map(x => x.value);
+    else if (q.type === "consent") A[q.k] = !!(f && f.checked);
+    else if (q.type === "ratings") (A.features || []).forEach((feat, fi) => { const c = $(`input[name="r_${fi}"]:checked`); if (c) A.ratings[feat] = c.value; });
+  }
+  if (A.features) Object.keys(A.ratings).forEach(f => { if (!A.features.includes(f)) delete A.ratings[f]; });
+}
+function missing() {
+  return STEPS[step].qs.filter(q => q.req && (q.type === "multi" ? !(A[q.k] || []).length : q.type === "consent" ? !A[q.k] : !String(A[q.k] ?? "").trim()));
+}
+function paint(errList) {
+  const s = STEPS[step];
+  $("#progBar").style.width = ((step + 1) / STEPS.length * 100) + "%";
+  $("#progSteps").innerHTML = STEPS.map((x, i) => `<span class="${i === step ? "on" : ""}">${i + 1}. ${esc(x.title)}</span>`).join("");
+  $("#form").innerHTML = `<div><span class="muted small" style="font-weight:800">Step ${step + 1} of ${STEPS.length}</span><h2>${esc(s.title)}</h2></div>
+    ${errList && errList.length ? `<div class="err" role="alert">Please answer the questions marked in red.</div>` : ""}
+    ${s.qs.map(qHtml).join("")}
+    <label class="hp" aria-hidden="true">Leave empty<input type="text" id="hp_web" tabindex="-1" autocomplete="off"></label>
+    <div class="nav">${step ? `<button type="button" class="btn" id="back">Back</button>` : "<span></span>"}<button type="submit" class="btn primary" id="next">${step === STEPS.length - 1 ? "Submit survey" : "Next"}</button></div>`;
+  (errList || []).forEach(q => { const el = $(`[data-q="${q.k}"]`); if (el) el.classList.add("invalid"); });
+  if (errList && errList.length) { const el = $(`[data-q="${errList[0].k}"]`); if (el) el.scrollIntoView({ block: "center" }); }
+  const b = $("#back"); if (b) b.addEventListener("click", () => { readStep(); step--; paint(); window.scrollTo(0, 0); });
+}
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (sending) return;
+  readStep();
+  const miss = missing();
+  if (miss.length) return paint(miss);
+  if (step < STEPS.length - 1) { step++; paint(); window.scrollTo(0, 0); return; }
+  if ($("#hp_web") && $("#hp_web").value) return thanks(true);
+  await submit();
+});
+
+/* Turn answers into labelled columns for the sheet */
+function rowOf() {
+  const L = {}; STEPS.forEach(s => s.qs.forEach(q => L[q.k] = q.label));
+  const row = [["Response ID", "R" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase()]];
+  STEPS.forEach(s => s.qs.forEach(q => {
+    if (q.type === "ratings") { FEATURES.forEach(f => row.push(["Rating: " + f, A.ratings[f] || ""])); return; }
+    let v = A[q.k];
+    if (Array.isArray(v)) v = v.join(" | ");
+    if (q.type === "consent") v = v ? "Yes" : "No";
+    if (q.type === "likert" && v) v = v + " – " + AGREE[+v - 1];
+    row.push([L[q.k], v ?? ""]);
+  }));
+  row.push(["Page", location.href.split("#")[0]]);
+  return row;
+}
+async function post(row) {
+  const res = await fetch(SURVEY_URL, { method: "POST", body: JSON.stringify({ row }) });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok || !j.ok) throw new Error(j.error || "save failed");
+}
+async function submit() {
+  sending = true;
+  const btn = $("#next"); btn.disabled = true; btn.textContent = "Sending…";
+  const row = rowOf();
+  if (!SURVEY_URL) { keepPending(row); sending = false; return thanks(false, "The survey isn't connected yet, so your answers are saved on this device and will be sent later."); }
+  try { await post(row); sending = false; thanks(true); }
+  catch (e) { keepPending(row); sending = false; thanks(false, "We couldn't reach the server, so your answers are saved on this device. They'll be sent automatically next time this page opens with internet."); }
+}
+function keepPending(row) { try { const p = JSON.parse(localStorage.getItem(PENDING_KEY) || "[]"); p.push(row); localStorage.setItem(PENDING_KEY, JSON.stringify(p)); } catch (e) {} }
+async function flushPending() {
+  if (!SURVEY_URL) return;
+  let p; try { p = JSON.parse(localStorage.getItem(PENDING_KEY) || "[]"); } catch (e) { return; }
+  const left = [];
+  for (const row of p) { try { await post(row); } catch (e) { left.push(row); } }
+  try { localStorage.setItem(PENDING_KEY, JSON.stringify(left)); } catch (e) {}
+}
+function thanks(ok, msg) {
+  try { localStorage.setItem(DONE_KEY, String(Date.now())); } catch (e) {}
+  $("#prog").hidden = true; $("#intro").hidden = true;
+  const first = (A.name || "").split(" ")[0];
+  $("#form").outerHTML = `<div class="card done" role="status"><span class="big" aria-hidden="true">${ok ? "🎉" : "📥"}</span><h1>Thank you${first ? ", " + esc(first) : ""}!</h1>
+    <p class="muted" style="max-width:48ch">${esc(msg || "Your answers have been sent. They will help make LearnLoop better for every student.")}</p>
+    <div class="nav" style="justify-content:center;flex-wrap:wrap"><a class="btn primary" href="app.html">Back to LearnLoop</a><a class="btn" href="survey.html" id="again">Fill for another student</a></div></div>`;
+  window.scrollTo(0, 0);
+}
+flushPending();
+paint();
+</script>
+</body>
+</html>

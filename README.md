@@ -29,6 +29,9 @@ It was made as a Class 9 science project.
 - `app.html` – the whole app (runs in the browser, hosted on GitHub Pages)
 - `config.js` – the address of the AI server
 - `library.json` – the ready-made study sets shown in Explore
+- `survey.html` – student feedback survey (saves to a Google Sheet)
+- `results.html` – anonymous survey results with tables and charts (`results.html#sample` shows sample data)
+- `survey/survey-google-apps-script.gs` – the Google Sheet script that stores answers
 - `syllabus.json` – every chapter for CBSE (Class 9–10), ICSE (Class 9–10) and Cambridge IGCSE
 - `worker/worker.js` – a small Cloudflare Worker that keeps the AI key secret and talks to Anthropic's Claude API (Claude Sonnet 5.5, with Claude Haiku 5.5 as backup)
 
@@ -46,3 +49,10 @@ Voice recording and read-aloud use the browser's built-in speech features (best 
 5. **Turn on GitHub Pages:** repo Settings → Pages → Branch `main`, folder `/ (root)` → Save.
 
 To check the AI server, open the Worker address in a browser. It should show `"keySet": true`.
+
+## Survey setup (one time)
+
+1. Create a Google Sheet, e.g. "LearnLoop Survey Responses".
+2. Extensions → Apps Script → paste `survey/survey-google-apps-script.gs` → Save.
+3. Deploy → New deployment → Web app → Execute as **Me**, Who has access **Anyone** → Deploy → copy the Web app URL.
+4. Put the URL in `config.js` as `window.LEARNLOOP_SURVEY`.

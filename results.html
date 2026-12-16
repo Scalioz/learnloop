@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LearnLoop Survey Results</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 34 34%27%3E%3Crect width=%2734%27 height=%2734%27 rx=%2710%27 fill=%27%230D5C6C%27/%3E%3Cpath d=%27M10 17a7 7 0 1 1 7 7%27 fill=%27none%27 stroke=%27%23E39A0B%27 stroke-width=%273.2%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: summary tiles first, then charts in a two-column grid, then text answers */
+  --bg:#F3F6F5; --surface:#FFFFFF; --surface-2:#EEF3F2; --ink:#14252C; --muted:#5A6B71; --line:#D9E2E0;
+  --brand:#0D5C6C; --brand-ink:#FFFFFF; --brand-soft:#DDEEF1; --accent:#E39A0B; --accent-soft:#FCF0D6;
+  --good:#23845A; --mid:#C9A227; --bad:#C2412F;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif; --body:"Nunito Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A1E;--surface:#16252B;--surface-2:#1C2E35;--ink:#E6EEEC;--muted:#9AAEB3;--line:#2A3F46;--brand:#4FB3C4;--brand-ink:#08262D;--brand-soft:#173840;--accent:#F2B441;--accent-soft:#3A2F14;--good:#4CC28A;--mid:#E0C04F;--bad:#EF7A68;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1A1E;--surface:#16252B;--surface-2:#1C2E35;--ink:#E6EEEC;--muted:#9AAEB3;--line:#2A3F46;--brand:#4FB3C4;--brand-ink:#08262D;--brand-soft:#173840;--accent:#F2B441;--accent-soft:#3A2F14;--good:#4CC28A;--mid:#E0C04F;--bad:#EF7A68;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(28px,4.5vw,38px);font-weight:800} h2{font-size:20px;font-weight:800}
+main{max-width:1080px;margin:0 auto;padding:26px 20px 70px;display:flex;flex-direction:column;gap:18px}
+.muted{color:var(--muted)} .small{font-size:14px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 16px;border-radius:11px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;min-height:42px}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+#body{display:flex;flex-direction:column;gap:14px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:2px}
+.tile .num{font-family:var(--display);font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}
+.tile .num small{font-size:16px;color:var(--muted);font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card.wide{grid-column:1 / -1}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar-row{display:grid;grid-template-columns:minmax(120px,38%) 1fr 54px;gap:10px;align-items:center;font-size:14.5px}
+.bar-row .lbl{font-weight:700;overflow-wrap:anywhere}
+.track{height:12px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.track span{display:block;height:100%;border-radius:99px;background:var(--brand)}
+.bar-row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+.nps{display:flex;height:22px;border-radius:8px;overflow:hidden}
+.nps span{display:block;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;font-weight:700}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.quotes{display:flex;flex-direction:column;gap:8px}
+.quotes p{background:var(--surface-2);border-radius:12px;padding:10px 14px;font-size:15px}
+.banner{background:var(--accent-soft);border-radius:12px;padding:12px 16px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:10px;font-weight:700}
+@media (max-width:860px){.tiles{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media print{.btn,.banner{display:none}body{background:#fff}.card,.tile{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main id="main">
+  <div class="head"><div><a href="./" class="muted small" style="font-weight:800;text-decoration:none">LearnLoop</a><h1>Survey results</h1><p class="muted" id="sub">Loading…</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="copy">Copy tables</button><button class="btn" id="print">Print / save PDF</button><a class="btn primary" href="survey.html">Open survey</a></div></div>
+  <div id="body"></div>
+</main>
+<script src="config.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const URL_ = String(window.LEARNLOOP_SURVEY || "").trim();
+const DEMO = location.hash === "#sample";
+let D = null;
+
+const LIKERT = [["ease", "Overall ease of use", 5], ["easeFirst", "Making my first study set was easy", 5], ["easeFind", "Could find features without help", 5], ["easeLook", "App looks clean and pleasant", 5],
+  ["useful", "Overall usefulness", 5], ["saved", "Saved time vs making notes by hand", 5], ["remember", "Remembered the chapter better", 5], ["understand", "Helped understand hard topics", 5]];
+
+function bars(obj, opts = {}) {
+  const e = Object.entries(obj || {}).sort((a, b) => opts.keep ? 0 : b[1] - a[1]);
+  if (!e.length) return `<p class="muted small">No answers yet.</p>`;
+  const max = opts.max || Math.max(...e.map(x => x[1]));
+  const tot = e.reduce((a, x) => a + x[1], 0);
+  return `<div class="bars">${e.map(([k, v]) => `<div class="bar-row"><span class="lbl">${esc(k)}</span><div class="track"><span style="width:${max ? v / max * 100 : 0}%;background:${opts.color || "var(--brand)"}"></span></div><span class="v">${opts.avg ? v.toFixed(1) : opts.pct ? Math.round(v / tot * 100) + "%" : v}</span></div>`).join("")}</div>`;
+}
+const pctOf = (obj, keys) => { const t = Object.values(obj || {}).reduce((a, b) => a + b, 0); return t ? Math.round(keys.reduce((a, k) => a + (obj[k] || 0), 0) / t * 100) : null; };
+
+function render() {
+  if (!D || !D.count) { $("#body").innerHTML = `<div class="card"><h2>No responses yet</h2><p class="muted">Share the survey link with students. Results appear here as soon as answers come in.</p></div>`; return; }
+  $("#sub").textContent = `${D.count} response${D.count === 1 ? "" : "s"} · updated ${new Date(D.updated).toLocaleString()}${DEMO ? " · SAMPLE DATA, not real answers" : ""}`;
+  const examYes = pctOf(D.exam, ["Yes, definitely"]);
+  const ratingsAvg = Object.fromEntries(Object.entries(D.ratings || {}).filter(([, r]) => r.n).map(([k, r]) => [k, r.avg]));
+  const n = D.nps || {};
+  $("#body").innerHTML = `
+  ${DEMO ? `<div class="banner">This is sample data to show how the page will look. Real results replace it once students submit the survey.</div>` : ""}
+  <div class="tiles">
+    <div class="tile"><span class="muted small">Responses</span><span class="num">${D.count}</span></div>
+    <div class="tile"><span class="muted small">Ease of use</span><span class="num">${D.ease.avg ?? "–"}<small> / 5</small></span></div>
+    <div class="tile"><span class="muted small">Usefulness</span><span class="num">${D.useful.avg ?? "–"}<small> / 5</small></span></div>
+    <div class="tile"><span class="muted small">Recommend score (NPS)</span><span class="num">${n.score ?? "–"}</span></div>
+    <div class="tile"><span class="muted small">Will use for exams</span><span class="num">${examYes ?? "–"}<small>%</small></span></div>
+  </div>
+  <div class="grid">
+    <div class="card wide"><h2>Table A: Ease of use and usefulness (average out of 5)</h2>
+      <table id="tA"><thead><tr><th>Statement</th><th style="text-align:right">Average</th><th style="text-align:right">Answers</th></tr></thead>
+      <tbody>${LIKERT.map(([k, l]) => `<tr><td>${esc(l)}</td><td class="n">${D[k] && D[k].avg != null ? D[k].avg.toFixed(2) : "–"}</td><td class="n">${D[k] ? D[k].n : 0}</td></tr>`).join("")}</tbody></table>
+      <p class="muted small">1 = strongly disagree / very hard / not useful, 5 = strongly agree / very easy / very useful.</p></div>
+    <div class="card"><h2>Feature ratings (average out of 5)</h2>${bars(ratingsAvg, { avg: true, max: 5 })}</div>
+    <div class="card"><h2>Would recommend to a friend</h2>
+      <div class="nps" role="img" aria-label="${n.promoters} promoters, ${n.passives} passives, ${n.detractors} detractors">${n.n ? `<span style="width:${n.promoters / n.n * 100}%;background:var(--good)"></span><span style="width:${n.passives / n.n * 100}%;background:var(--mid)"></span><span style="width:${n.detractors / n.n * 100}%;background:var(--bad)"></span>` : ""}</div>
+      <div class="legend"><span><i style="background:var(--good)"></i>Promoters (9–10): ${n.promoters}</span><span><i style="background:var(--mid)"></i>Passives (7–8): ${n.passives}</span><span><i style="background:var(--bad)"></i>Detractors (0–6): ${n.detractors}</span></div>
+      <p class="small muted">Average score ${n.avg ?? "–"} out of 10. NPS = % promoters − % detractors (range −100 to +100).</p></div>
+    <div class="card"><h2>Most helpful feature</h2>${bars(D.best)}</div>
+    <div class="card"><h2>Compared to normal studying</h2>${bars(D.compare, { pct: true })}</div>
+    <div class="card"><h2>AI mistakes noticed</h2>${bars(D.accuracy, { pct: true })}</div>
+    <div class="card"><h2>Time to make first study set</h2>${bars(D.firstTime, { pct: true })}</div>
+    <div class="card"><h2>Will use it for exams</h2>${bars(D.exam, { pct: true })}</div>
+    <div class="card"><h2>Teachers should use it in class</h2>${bars(D.teacher, { pct: true })}</div>
+    <div class="card"><h2>Features students tried</h2>${bars(D.featuresUsed)}</div>
+    <div class="card"><h2>New features wanted</h2>${bars(D.wanted)}</div>
+    <div class="card"><h2>Who answered: board</h2>${bars(D.board)}</div>
+    <div class="card"><h2>Who answered: class / grade</h2>${bars(D.grade)}</div>
+    <div class="card"><h2>Device used</h2>${bars(D.device, { pct: true })}</div>
+    <div class="card"><h2>How often they used it</h2>${bars(D.usage, { pct: true })}</div>
+    <div class="card wide"><h2>What students want improved</h2><p class="muted small">Latest answers, shown without names.</p><div class="quotes">${(D.improve || []).map(t => `<p>${esc(t)}</p>`).join("") || '<p class="muted">None yet.</p>'}</div></div>
+  </div>`;
+}
+function tsv() {
+  const L = [["Statement", "Average (out of 5)", "Answers"], ...LIKERT.map(([k, l]) => [l, D[k] && D[k].avg != null ? D[k].avg.toFixed(2) : "", D[k] ? D[k].n : 0])];
+  const F = [[], ["Feature", "Average rating (out of 5)", "Answers"], ...Object.entries(D.ratings || {}).filter(([, r]) => r.n).map(([k, r]) => [k, r.avg, r.n])];
+  const N = [[], ["Recommend (NPS)", "Count"], ["Promoters (9-10)", D.nps.promoters], ["Passives (7-8)", D.nps.passives], ["Detractors (0-6)", D.nps.detractors], ["NPS score", D.nps.score], ["Total responses", D.count]];
+  return [...L, ...F, ...N].map(r => r.join("\t")).join("\n");
+}
+$("#copy").addEventListener("click", () => {
+  if (!D || !D.count) return;
+  navigator.clipboard.writeText(tsv()).then(() => toast("Copied. Paste into Sheets, Excel or your report."), () => toast("Couldn't copy. Use Print instead."));
+});
+$("#print").addEventListener("click", () => window.print());
+function toast(m) { const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); }
+
+function sample() {
+  return { ok: true, count: 24, updated: new Date().toISOString(), board: { CBSE: 14, ICSE: 6, "Cambridge IGCSE": 4 }, grade: { "Class 9": 18, "Class 10": 4, "IGCSE Grade 9": 2 },
+    device: { Phone: 13, "Laptop / computer": 9, Tablet: 2 }, usage: { "Just today, first time": 6, "2 to 5 times": 12, "About every week": 5, "Almost every day": 1 },
+    featuresUsed: { Flashcards: 22, Quiz: 20, "Smart Notes": 19, "Ask Loopy (AI tutor)": 14, "Listen (podcast)": 9, Syllabus: 11, "Photo Solve": 6 },
+    ease: { avg: 4.4, n: 24 }, easeFirst: { avg: 4.3, n: 24 }, easeFind: { avg: 4.0, n: 24 }, easeLook: { avg: 4.5, n: 24 }, useful: { avg: 4.2, n: 24 }, saved: { avg: 4.5, n: 24 }, remember: { avg: 4.1, n: 24 }, understand: { avg: 3.9, n: 24 },
+    firstTime: { "Under 1 minute": 5, "1 to 3 minutes": 15, "3 to 5 minutes": 3, "More than 5 minutes": 1 }, accuracy: { "No mistakes": 15, "A few small mistakes": 6, "Not sure": 3 },
+    best: { Flashcards: 9, Quiz: 7, "Ask Loopy (AI tutor)": 4, "Smart Notes": 3, "Listen (podcast)": 1 }, compare: { "Much better": 10, "A bit better": 11, "About the same": 3 },
+    ratings: { Flashcards: { avg: 4.6, n: 22 }, Quiz: { avg: 4.4, n: 20 }, "Smart Notes": { avg: 4.1, n: 19 }, "Ask Loopy (AI tutor)": { avg: 4.3, n: 14 }, "Listen (podcast)": { avg: 3.7, n: 9 }, Syllabus: { avg: 4.2, n: 11 }, "Photo Solve": { avg: 3.9, n: 6 } },
+    nps: { n: 24, promoters: 13, passives: 8, detractors: 3, score: 42, avg: 8.4 }, exam: { "Yes, definitely": 16, Maybe: 7, No: 1 }, teacher: { Yes: 15, Maybe: 8, No: 1 },
+    wanted: { "Hindi, Tamil and other languages": 9, "Past exam paper practice": 14, "Works offline": 7, "Study reminders": 6 }, improve: ["Sample answer: add more maths practice questions.", "Sample answer: podcast voice could be slower.", "Sample answer: let us choose the number of flashcards."] };
+}
+async function load() {
+  if (DEMO) { D = sample(); return render(); }
+  if (!URL_) { $("#sub").textContent = "Not connected yet"; $("#body").innerHTML = `<div class="banner">The survey isn't connected to its Google Sheet yet. Add the Web app URL to config.js. To preview this page, open results.html#sample.</div>`; return; }
+  try { const r = await fetch(URL_ + (URL_.includes("?") ? "&" : "?") + "action=summary", { cache: "no-store" }); D = await r.json(); if (!D.ok) throw 0; render(); }
+  catch (e) { $("#sub").textContent = "Couldn't load results"; $("#body").innerHTML = `<div class="banner">Couldn't reach the results server. Check your internet and refresh.</div>`; }
+}
+load();
+</script>
+</body>
+</html>
